@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # nextflow-Callvariants
 
 ## หัวข้อ
@@ -1315,5 +1314,4 @@ F_MISS_RANGE,COUNT,LOG10_COUNT
 
 
 =======
-# spapa-plant-V2
->>>>>>> b6249ecbf283cc8738b26eb1252152ffd569836f
+
