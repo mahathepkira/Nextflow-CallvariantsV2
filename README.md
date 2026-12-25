@@ -1,4 +1,4 @@
-# nextflow-Callvariants
+# nextflow-CallvariantsV2
 
 ## หัวข้อ
 1. [บทนำ](#1-บทนำ)
