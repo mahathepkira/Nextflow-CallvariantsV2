@@ -1170,17 +1170,17 @@ resultsCallvariants_Paired-end
 │       ├── allsample_all.fam
 │       └── allsample_all.hmp.txt
 └── QC
-    ├── FastqcForSingleAfter
+    ├── FastqcForPairedAfter
     │   ├── {samples}_R1_trimmed_fastqc.html
     │   ├── {samples}_R1_trimmed_fastqc.zip
     │   ├── {samples}_R2_trimmed_fastqc.html
     │   └── {samples}_R2_trimmed_fastqc.zip
-    ├── FastqcForSingleBefore
+    ├── FastqcForPairedBefore
     │   ├── {samples}_R1_fastqc.html
     │   ├── {samples}_R1_fastqc.zip
     │   ├── {samples}_R2_fastqc.html
     │   └── {samples}_R2_fastqc.zip
-    ├── FastqcForSingle_visualize
+    ├── FastqcForPaired_visualize
     │   └── fastqc_summary.csv
     └── Trimmmomatic_Paired
         ├── {samples}_R1_trimmed.fastq.gz
