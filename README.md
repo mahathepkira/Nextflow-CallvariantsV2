@@ -366,44 +366,8 @@ process FastqcForSingle_visualize {
   script:
 
   """
-  for file in *.zip; do unzip -o "\$file" -d extracted/; done
-  echo "sameple_name,Total_Sequences_BeforeQC,Total_Sequences_AfterQC,Sequence_length_BeforeQC,Sequence_length_AfterQC,%GC_BeforeQC,%GC_AfterQC" > fastqc_summary.csv
-  declare -A before_qc after_qc
-
-  for file in extracted/*/fastqc_data.txt; do
-      filename=\$(grep "Filename" "\$file" | cut -f2)
-      total_sequences=\$(grep "Total Sequences" "\$file" | cut -f2)
-      seq_length=\$(grep "Sequence length" "\$file" | cut -f2)
-      gc_content=\$(grep "%GC" "\$file" | cut -f2)
-
-      base_name=\$(echo "\$filename" | sed -E 's/_R?[12]//; s/_trimmed//; s/_q20\\.cutadap//; s/(\\.fastq)?\\.gz\$//')
-
-      if [[ "\${filename}" == *trimmed* ]]; then
-           after_qc["\$base_name"]="\$total_sequences,\$seq_length,\$gc_content"
-      else
-           before_qc["\$base_name"]="\$total_sequences,\$seq_length,\$gc_content"
-      fi
-
-  done
-
-  all_keys=(\$(printf "%s\n" "\${!before_qc[@]}" "\${!after_qc[@]}" | sort -u))
-
-  for key in "\${all_keys[@]}"; do
-      before="\${before_qc[\$key]:-,,}"
-      after="\${after_qc[\$key]:-,,}"
-
-      before_total_sequences=\$(echo \$before | cut -d',' -f1)
-      before_seq_length=\$(echo \$before | cut -d',' -f2)
-      before_gc_content=\$(echo \$before | cut -d',' -f3)
-
-      after_total_sequences=\$(echo \$after | cut -d',' -f1)
-      after_seq_length=\$(echo \$after | cut -d',' -f2)
-      after_gc_content=\$(echo \$after | cut -d',' -f3)
-
-      echo "\$key,\$before_total_sequences,\$after_total_sequences,\$before_seq_length,\$after_seq_length,\$before_gc_content,\$after_gc_content" >> fastqc_summary.csv
-
- done
- """
+  fastqc_single_summary.sh
+  """
 }
 ```
 ```bash
@@ -420,52 +384,7 @@ process FastqcForPaired_visualize {
   script:
 
   """
-  for file in *.zip; do unzip -o "\$file" -d extracted/; done
-  echo "sameple_name,ReadPair,Total_Sequences_BeforeQC,Total_Sequences_AfterQC,Sequence_length_BeforeQC,Sequence_length_AfterQC,%GC_BeforeQC,%GC_AfterQC" > fastqc_summary.csv
-  declare -A before_qc after_qc
-
-  for file in extracted/*/fastqc_data.txt; do
-      filename=\$(grep "Filename" "\$file" | cut -f2)
-      total_sequences=\$(grep "Total Sequences" "\$file" | cut -f2)
-      seq_length=\$(grep "Sequence length" "\$file" | cut -f2)
-      gc_content=\$(grep "%GC" "\$file" | cut -f2)
-
-      base_name=\$(echo "\$filename" | sed -E 's/_R?[12]//; s/_trimmed//; s/_q20\\.cutadap//; s/(\\.fastq)?\\.gz\$//')
-      read_pair=\$(echo "\$filename" | grep -oE "_R?[12]" | sed 's/_//')
-      [[ -z "\$read_pair" ]] && read_pair="R?"
-
-      key="\${base_name}_\${read_pair}"
-
-      if [[ "\${filename}" == *trimmed* ]]; then
-           after_qc["\$key"]="\$total_sequences,\$seq_length,\$gc_content"
-           echo ">>> AFTER_QC[\$key] = \${after_qc[\$key]}"
-      else
-           before_qc["\$key"]="\$total_sequences,\$seq_length,\$gc_content"
-           echo ">>> BEFORE_QC[\$key] = \${before_qc[\$key]}"
-      fi
-
-  done
-
-  all_samples=(\$(printf "%s\n" "\${!before_qc[@]}" "\${!after_qc[@]}" | sed -E 's/_(R[12])\$//' | sort -u))
-
-  for sample in "\${all_samples[@]}"; do
-      for read_pair in R1 R2; do
-          key="\${sample}_\${read_pair}"
-
-          before="\${before_qc[\$key]:-,,}"
-          after="\${after_qc[\$key]:-,,}"
-
-          before_total_sequences=\$(echo \$before | cut -d',' -f1)
-          before_seq_length=\$(echo \$before | cut -d',' -f2)
-          before_gc_content=\$(echo \$before | cut -d',' -f3)
-
-          after_total_sequences=\$(echo \$after | cut -d',' -f1)
-          after_seq_length=\$(echo \$after | cut -d',' -f2)
-          after_gc_content=\$(echo \$after | cut -d',' -f3)
-
-          echo "\$sample,\$read_pair,\$before_total_sequences,\$after_total_sequences,\$before_seq_length,\$after_seq_length,\$before_gc_content,\$after_gc_content" >> fastqc_summary.csv
-      done
-  done
+  fastqc_paired_summary.sh
   """
 }
 ```
